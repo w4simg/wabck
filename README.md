@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.jpg" alt="wabck banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/w4simg/wabck/master/assets/banner.jpg" alt="wabck banner" width="100%" />
 </p>
 
 <h1 align="center">create-wabck (wabck)</h1>
