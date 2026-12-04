@@ -1,8 +1,33 @@
-![wabck banner](./assets/banner.jpg)
+<p align="center">
+  <img src="./assets/banner.jpg" alt="wabck banner" width="100%" />
+</p>
 
-# create-wabck
+<h1 align="center">create-wabck (wabck)</h1>
 
-> **Scaffold production-ready Express.js backends in seconds.**
+<p align="center">
+  <strong>Scaffold production-ready Express.js backends in seconds.</strong>
+</p>
+
+---
+
+## 📌 About
+
+**`create-wabck`** (also runnable as **`wabck`**) is an interactive Node.js CLI (`>=18.0.0`) that generates a complete, modular Express.js backend tailored to your stack choices. Instead of wiring boilerplate, folder structure, security middleware, linting, database connections, authentication, and API documentation by hand, `wabck` sets everything up in one guided flow.
+
+## ⚙️ How It Works
+
+1. **Interactive Configuration (`src/prompts.js`)** — Prompts you to choose:
+   - Project name (or pass it directly as a CLI argument)
+   - Language: JavaScript (ES Modules) or TypeScript (strict mode)
+   - Package manager: `npm`, `pnpm`, `yarn`, or `bun`
+   - Database: MongoDB, PostgreSQL (Prisma), MySQL, SQLite, or None
+   - Authentication: JWT, Clerk, Firebase, or None
+   - Validation: Zod, Joi, Express Validator, or None
+   - API style: REST or GraphQL (Apollo Server 4)
+   - Optional Docker (`Dockerfile` + `docker-compose.yml`) and Swagger / OpenAPI 3.0 docs
+2. **Project Generation (`src/generator.js`)** — Creates the directory skeleton and writes all configured source files, configs, routes, services, middlewares, and optional `src/swagger/`, `src/graphql/`, `prisma/`, and Docker files. If any step fails, it automatically rolls back created directories.
+3. **Dependency Installation (`src/installer.js`)** — Optionally installs dependencies using your selected package manager and runs `prisma generate` automatically for PostgreSQL projects.
+4. **Ready to Run (`src/index.js`)** — Prints a summary box with the exact next commands to start your server.
 
 ## 🚀 Usage
 
