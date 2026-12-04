@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Swagger / OpenAPI Templates — src/config/swagger.js/ts & openapi.yaml
+// Swagger / OpenAPI Templates — src/swagger/index.js/ts & openapi.yaml
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Generate src/config/swagger.js or src/config/swagger.ts */
+/** Generate src/swagger/index.js or src/swagger/index.ts */
 export function swaggerConfig(options) {
   const { projectName, language, auth } = options;
   const isTS = language === 'typescript';

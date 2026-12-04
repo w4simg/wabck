@@ -1,15 +1,26 @@
-# wabck
+![wabck banner](./assets/banner.jpg)
+
+# create-wabck
 
 > **Scaffold production-ready Express.js backends in seconds.**
 
-```bash
-npx wabck my-api
-```
-
-or
+## 🚀 Usage
 
 ```bash
 npm create wabck@latest my-api
+```
+
+or run directly with `npx`:
+
+```bash
+npx create-wabck my-api
+```
+
+Or install globally:
+
+```bash
+npm install -g create-wabck
+wabck my-api
 ```
 
 ---
@@ -18,47 +29,52 @@ npm create wabck@latest my-api
 
 | Feature | Details |
 |---------|---------|
-| 🌐 Language | JavaScript (ESM) or TypeScript |
-| 🗄 Database | MongoDB, PostgreSQL (Prisma), MySQL, SQLite, None |
-| 🔐 Auth | JWT, Clerk, Firebase, None |
-| ✅ Validation | Zod, Joi, Express Validator |
+| 🌐 Language | JavaScript (ESM) or TypeScript (strict mode) |
+| 🗄 Database | MongoDB (Mongoose), PostgreSQL (Prisma), MySQL (`mysql2`), SQLite (`better-sqlite3`), or None |
+| 🔐 Auth | JWT (`jsonwebtoken` + `bcryptjs`), Clerk (`@clerk/express`), Firebase (`firebase-admin`), or None |
+| ✅ Validation | Zod, Joi, Express Validator, or None |
 | 🔗 API Style | REST or GraphQL (Apollo Server 4) |
-| 📖 Docs | Swagger UI + openapi.yaml (OpenAPI 3.0) |
-| 🐳 Docker | Multi-stage Dockerfile + docker-compose |
-| ⚡ Package managers | npm, pnpm, yarn, bun |
+| 📖 Docs | Swagger UI + `openapi.yaml` (OpenAPI 3.0) |
+| 🐳 Docker | Multi-stage `Dockerfile` + `docker-compose.yml` + `.dockerignore` |
+| ⚡ Package managers | `npm`, `pnpm`, `yarn`, `bun` |
 
 ## 🎨 CLI Experience
 
-- **ASCII art banner** with gradient colors (figlet + gradient-string)
-- **Animated spinners** for every step (ora)
-- **Color-coded prompts** (chalk)
-- **Boxed success summary** with numbered next steps
+- **ASCII art banner** with gradient colors (`figlet` + `gradient-string`)
+- **Animated spinners** for every step (`ora`)
+- **Color-coded prompts** (`@inquirer/prompts` + `chalk`)
+- **Automatic rollback** if scaffolding fails mid-way
+- **Boxed success summary** (`boxen`) with numbered next steps
 
 ## 🏗 Generated Structure
 
 ```
 my-api/
 ├── src/
-│   ├── config/          db.js + env.js [+ swagger.js]
+│   ├── config/          db.js + env.js
 │   ├── controllers/     user.controller.js
 │   ├── middlewares/     error, notFound, rateLimiter, auth
 │   ├── models/          user.model.js
 │   ├── routes/          index, health, user [+ auth]
 │   ├── services/        user.service.js
+│   ├── swagger/         index.js (optional, Swagger UI)
 │   ├── utils/           asyncHandler, ApiError, ApiResponse
-│   ├── validators/      user.validator.js
+│   ├── validators/      user.validator.js (optional)
 │   ├── constants/       HTTP_STATUS, ROLES, PAGINATION
 │   ├── helpers/         token.helper.js (JWT)
 │   ├── types/           (TypeScript only)
 │   ├── graphql/         (GraphQL only)
 │   ├── app.js
 │   └── server.js
+├── prisma/              schema.prisma (PostgreSQL only)
 ├── openapi.yaml         (optional, OpenAPI 3.0 YAML spec)
+├── .env
 ├── .env.example
 ├── .prettierrc
 ├── eslint.config.js
-├── Dockerfile          (optional)
-└── docker-compose.yml  (optional)
+├── Dockerfile           (optional)
+├── docker-compose.yml   (optional)
+└── .dockerignore        (optional)
 ```
 
 ## 🔗 Generated Endpoints

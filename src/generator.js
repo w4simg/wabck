@@ -62,6 +62,7 @@ export async function generate(options) {
     if (isTS)           dirs.push('src/types');
     if (isGql)          dirs.push('src/graphql');
     if (hasValidation)  dirs.push('src/validators');
+    if (hasSwagger)     dirs.push('src/swagger');
     if (database === 'postgresql') dirs.push('prisma');
 
     for (const d of dirs) {
@@ -111,8 +112,10 @@ export async function generate(options) {
     // ── Config ────────────────────────────────────────────────────────────
     await write(`src/config/db.${ext}`,  T.db(options));
     await write(`src/config/env.${ext}`, T.envConfig(options));
+
+    // ── Swagger / OpenAPI ─────────────────────────────────────────────────
     if (hasSwagger) {
-      await write(`src/config/swagger.${ext}`, T.swaggerConfig(options));
+      await write(`src/swagger/index.${ext}`, T.swaggerConfig(options));
     }
 
     // ── Routes ────────────────────────────────────────────────────────────

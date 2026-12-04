@@ -33,7 +33,7 @@ app.use('/graphql', expressMiddleware(apolloServer, {
       : '';
 
   const swaggerImport = hasSwagger
-    ? `import { setupSwagger } from './config/swagger.js';\n`
+    ? `import { setupSwagger } from './swagger/index.js';\n`
     : '';
 
   const swaggerMount = hasSwagger
@@ -355,14 +355,14 @@ ${swagger ? `\n📖 **API Documentation:**
 \`\`\`
 ${projectName}/
 ├── src/
-│   ├── config/          # DB connection, env validation${swagger ? ', swagger' : ''}
+│   ├── config/          # DB connection, env validation
 │   ├── controllers/     # Request handlers
 │   ├── middlewares/     # Error, auth, rate-limiter
 │   ├── models/          # Data models
 │   ├── routes/          # Route definitions
 │   ├── services/        # Business logic
 │   ├── utils/           # asyncHandler, ApiError, ApiResponse
-${validation !== 'none' ? `│   ├── validators/      # Input validation\n` : ''}│   ├── helpers/         # Token, etc.
+${validation !== 'none' ? `│   ├── validators/      # Input validation\n` : ''}${swagger ? `│   ├── swagger/         # Swagger / OpenAPI 3.0 setup\n` : ''}│   ├── helpers/         # Token, etc.
 │   ├── constants/       # App-wide constants
 │   ├── app.${isTS ? 'ts' : 'js'}           # Express app
 │   └── server.${isTS ? 'ts' : 'js'}        # Entry point
