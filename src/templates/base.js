@@ -12,8 +12,12 @@ export function app(options) {
   const isTS = language === 'typescript';
   const hasSwagger = swagger === true;
 
-  const typeImport = isTS ? `import { Application } from 'express';\n` : '';
   const appType    = isTS ? ': Application' : '';
+
+  const graphqlImports =
+    apiStyle === 'graphql'
+      ? `import { expressMiddleware } from '@as-integrations/express4';\nimport { createApolloServer } from './graphql/server.js';\n`
+      : '';
 
   const graphqlBlock =
     apiStyle === 'graphql'
@@ -21,9 +25,6 @@ export function app(options) {
 // ─────────────────────────────────────────────────────────────────────────────
 // GraphQL — Apollo Server 4 mounted on /graphql
 // ─────────────────────────────────────────────────────────────────────────────
-import { expressMiddleware } from '@as-integrations/express4';
-import { createApolloServer } from './graphql/server.js';
-
 const apolloServer = createApolloServer();
 await apolloServer.start();
 app.use('/graphql', expressMiddleware(apolloServer, {
@@ -40,8 +41,8 @@ app.use('/graphql', expressMiddleware(apolloServer, {
     ? `\n// ─────────────────────────────────────────────────────────────────────────────\n// Swagger UI — available at /api-docs (development)\n// ─────────────────────────────────────────────────────────────────────────────\nif (process.env.NODE_ENV !== 'production') {\n  setupSwagger(app);\n}\n`
     : '';
 
-  return `${typeImport}${swaggerImport}import express${isTS ? ', { Application }' : ''} from 'express';
-import cors from 'cors';
+  return `import express${isTS ? ', { Application }' : ''} from 'express';
+${swaggerImport}${graphqlImports}import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
 import morgan from 'morgan';

@@ -119,6 +119,7 @@ export function buildPackageJson(options) {
   if (apiStyle === 'graphql') {
     dependencies['@apollo/server']            = '^4.10.5';
     dependencies['graphql']                   = '^16.9.0';
+    dependencies['graphql-tag']               = '^2.12.6';
     dependencies['@as-integrations/express4'] = '^1.0.0';
   }
 
